@@ -1,0 +1,19 @@
+Slurm 9653431 / cascade / n06p015
+2026-12-19T16:31:08+0300
+pid 34475's current affinity list: 0-95
+CPU(s):                96
+Thread(s) per core:    2
+Core(s) per socket:    24
+Socket(s):             2
+Model name:            Intel(R) Xeon(R) Platinum 8268 CPU @ 2.90GHz
+gcc (GCC) 11.2.0
+mpirun (Open MPI) 4.1.6
+3.10.18 2.0.1 4.1.1
+atol=1e-10 rtol=1e-10  P=1,3,4  N=1,7,8,11,15,16,31,128
+PASS pthreads  10 tests  max |X - ref| = 5.368e-13
+PASS openmp    10 tests  max |X - ref| = 5.368e-13
+PASS c_mpi     10 tests  max |X - ref| = 5.368e-13
+PASS py_mpi    10 tests  max |X - ref| = 5.310e-13
+PASS 40 tests
+2026-12-19T16:31:17+0300
+PASS test

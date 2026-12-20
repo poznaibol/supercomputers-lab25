@@ -1,0 +1,14 @@
+Slurm 9653434 / cascade / n06p015
+2026-12-19T16:31:50+0300
+pid 35288's current affinity list: 0-95
+CPU(s):                96
+Thread(s) per core:    2
+Core(s) per socket:    24
+Socket(s):             2
+Model name:            Intel(R) Xeon(R) Platinum 8268 CPU @ 2.90GHz
+gcc (GCC) 11.2.0
+mpirun (Open MPI) 4.1.6
+3.10.18 2.0.1 4.1.1
+96 results/9653434/data.csv
+2026-12-19T16:32:51+0300
+PASS threads

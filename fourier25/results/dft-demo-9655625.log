@@ -1,0 +1,64 @@
+Slurm 9655625 / cascade / n06p016
+2026-12-20T18:50:50+0300
+pid 27937's current affinity list: 0-95
+CPU(s):                96
+Thread(s) per core:    2
+Core(s) per socket:    24
+Socket(s):             2
+Model name:            Intel(R) Xeon(R) Platinum 8268 CPU @ 2.90GHz
+gcc (GCC) 11.2.0
+mpirun (Open MPI) 4.1.6
+3.10.18 2.0.1 4.1.1
+tm3u5@n06p016:~/fourier25/demo25
+$ set -e
+tm3u5@n06p016:~/fourier25/demo25
+$ echo "Slurm job $SLURM_JOB_ID  partition=$SLURM_JOB_PARTITION  node=$(hostname)"
+Slurm job 9655625  partition=cascade  node=n06p016
+tm3u5@n06p016:~/fourier25/demo25
+$ make -B
+mkdir -p bin
+gcc -O3 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -DIMPL='"pthreads"' -pthread src/pthreads.c src/threads.c -lm -o bin/pthreads
+gcc -O3 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -DIMPL='"openmp"' -fopenmp src/openmp.c src/threads.c -lm -o bin/openmp
+mpicc -O3 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic src/mpi.c -lm -o bin/mpi
+tm3u5@n06p016:~/fourier25/demo25
+$ python3 scripts/signal_demo.py
+signal.txt  N=64  expected X[3]=64, X[11]=16, all other X[k]=0
+tm3u5@n06p016:~/fourier25/demo25
+$ bin/pthreads 4 signal.txt pth.txt
+tm3u5@n06p016:~/fourier25/demo25
+$ mpirun -np 4 bin/mpi signal.txt mpi.txt
+tm3u5@n06p016:~/fourier25/demo25
+$ mpirun -np 4 python3 src/mpi.py signal.txt py.txt
+tm3u5@n06p016:~/fourier25/demo25
+$ bin/openmp 4 signal.txt omp.txt
+tm3u5@n06p016:~/fourier25/demo25
+$ python3 scripts/signal_demo.py pth.txt mpi.txt py.txt omp.txt
+pth.txt  |X[3]|=64.0000  |X[11]|=16.0000  max_err=2.25e-14  PASS
+mpi.txt  |X[3]|=64.0000  |X[11]|=16.0000  max_err=2.25e-14  PASS
+py.txt   |X[3]|=64.0000  |X[11]|=16.0000  max_err=2.38e-14  PASS
+omp.txt  |X[3]|=64.0000  |X[11]|=16.0000  max_err=2.25e-14  PASS
+tm3u5@n06p016:~/fourier25/demo25
+$ python3 scripts/bench_demo.py
+N=8192  time_sec=median of 3 runs  S=T(1)/T(P)  E=S/P
+pthreads P=1  time_sec=0.199628  S= 1.00  E=100.0%  max_err=1.24e-12
+pthreads P=2  time_sec=0.105656  S= 1.89  E= 94.5%  max_err=1.24e-12
+pthreads P=4  time_sec=0.054317  S= 3.68  E= 91.9%  max_err=1.24e-12
+pthreads P=8  time_sec=0.027723  S= 7.20  E= 90.0%  max_err=1.24e-12
+mpi_c    P=1  time_sec=0.209172  S= 1.00  E=100.0%  max_err=1.24e-12
+mpi_c    P=2  time_sec=0.188150  S= 1.11  E= 55.6%  max_err=1.24e-12
+mpi_c    P=4  time_sec=0.056741  S= 3.69  E= 92.2%  max_err=1.24e-12
+mpi_c    P=8  time_sec=0.049853  S= 4.20  E= 52.4%  max_err=1.24e-12
+mpi_py   P=1  time_sec=0.777556  S= 1.00  E=100.0%  max_err=1.89e-13
+mpi_py   P=2  time_sec=0.610479  S= 1.27  E= 63.7%  max_err=1.89e-13
+mpi_py   P=4  time_sec=0.304535  S= 2.55  E= 63.8%  max_err=1.89e-13
+mpi_py   P=8  time_sec=0.163324  S= 4.76  E= 59.5%  max_err=1.89e-13
+openmp   P=1  time_sec=0.208406  S= 1.00  E=100.0%  max_err=1.24e-12
+openmp   P=2  time_sec=0.110237  S= 1.89  E= 94.5%  max_err=1.24e-12
+openmp   P=4  time_sec=0.057025  S= 3.65  E= 91.4%  max_err=1.24e-12
+openmp   P=8  time_sec=0.028586  S= 7.29  E= 91.1%  max_err=1.24e-12
+results/9655625/demo.csv
+tm3u5@n06p016:~/fourier25/demo25
+$ exit
+exit
+2026-12-20T18:51:30+0300
+PASS demo

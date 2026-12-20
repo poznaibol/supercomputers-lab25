@@ -1,0 +1,43 @@
+Slurm 9653437 / cascade / n06p015
+2026-12-19T16:42:07+0300
+pid 43361's current affinity list: 0-95
+CPU(s):                96
+Thread(s) per core:    2
+Core(s) per socket:    24
+Socket(s):             2
+Model name:            Intel(R) Xeon(R) Platinum 8268 CPU @ 2.90GHz
+gcc (GCC) 11.2.0
+mpirun (Open MPI) 4.1.6
+3.10.18 2.0.1 4.1.1
+=== Дискретное преобразование Фурье   /   Д. Д. Донской   /   Вариант 25 ===
+СПбПУ   /   Slurm 9653437   /   cascade
+$ hostname
+n06p015
+$ python3 scripts/signal_demo.py
+signal.txt    N = 64    Две гармоники с амплитудами 1 и 0,25
+Ожидаем X[3] = 64, X[11] = 16 и нули на остальных частотах.
+
+=== 1 / 4    C + pthreads    ·    4 потока ===
+$ bin/pthreads 4 signal.txt pth.txt
+$ python3 scripts/signal_demo.py pth.txt
+PASS   |X[3]| = 64.0000    |X[11]| = 16.0000    max |X - Xref| = 2.25e-14
+
+=== 2 / 4    C + MPI         ·    4 процесса ===
+$ mpirun -np 4 bin/mpi signal.txt mpi.txt
+$ python3 scripts/signal_demo.py mpi.txt
+PASS   |X[3]| = 64.0000    |X[11]| = 16.0000    max |X - Xref| = 2.25e-14
+
+=== 3 / 4    Python + MPI    ·    4 процесса ===
+$ mpirun -np 4 python3 src/mpi.py signal.txt py.txt
+$ python3 scripts/signal_demo.py py.txt
+PASS   |X[3]| = 64.0000    |X[11]| = 16.0000    max |X - Xref| = 2.38e-14
+
+=== 4 / 4    C + OpenMP      ·    4 потока ===
+$ bin/openmp 4 signal.txt omp.txt
+$ python3 scripts/signal_demo.py omp.txt
+PASS   |X[3]| = 64.0000    |X[11]| = 16.0000    max |X - Xref| = 2.25e-14
+
+$ python3 scripts/signal_demo.py pth.txt mpi.txt py.txt omp.txt
+PASS   Все 4 спектра совпали с эталоном по 64 коэффициентам. Допуск 1e-10.
+2026-12-19T16:42:45+0300
+PASS demo

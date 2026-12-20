@@ -1,0 +1,14 @@
+Slurm 9653433 / cascade / n06p[002-004]
+2026-12-19T16:40:51+0300
+pid 37132's current affinity list: 0-95
+CPU(s):                96
+Thread(s) per core:    2
+Core(s) per socket:    24
+Socket(s):             2
+Model name:            Intel(R) Xeon(R) Platinum 8268 CPU @ 2.90GHz
+gcc (GCC) 11.2.0
+mpirun (Open MPI) 4.1.6
+3.10.18 2.0.1 4.1.1
+112 results/9653433/data.csv
+2026-12-19T16:43:27+0300
+PASS mpi_c

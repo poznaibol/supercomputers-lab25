@@ -1,0 +1,11 @@
+       JobID    JobName      State ExitCode    Elapsed        NodeList 
+------------ ---------- ---------- -------- ---------- --------------- 
+9653427        dft-demo  COMPLETED      0:0   00:00:39         n06p018 
+9653431        dft-test  COMPLETED      0:0   00:00:10         n06p015 
+9653432          dft-py  COMPLETED      0:0   00:08:56   n06p[002-004] 
+9653433           dft-c  COMPLETED      0:0   00:02:41   n06p[002-004] 
+9653434         dft-thr  COMPLETED      0:0   00:01:03         n06p015 
+9653437      dft-verify  COMPLETED      0:0   00:00:40         n06p015 
+9655625        dft-demo  COMPLETED      0:0   00:00:42         n06p016 
+9655632        dft-test  COMPLETED      0:0   00:00:16         n06p016 
+9655722        dft-demo  COMPLETED      0:0   00:00:42         n06p016 
